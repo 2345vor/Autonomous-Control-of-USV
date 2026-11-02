@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ulv-nomoto"
+version = "1.0.0"
+description = "Rate-limited steering gear + first-order Nomoto yaw model: sea-trial identification and guidance simulation for a single-propeller single-rudder unmanned latent vehicle (ULV)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "Peng Liu" },
+    { name = "Yunsheng Fan" },
+    { name = "Xiaoning Zhang" },
+    { name = "Xiaojie Sun" },
+    { name = "Weijia Jiao" },
+    { name = "Xinyu Zhou" },
+]
+keywords = [
+    "ULV",
+    "unmanned latent vehicle",
+    "Nomoto model",
+    "system identification",
+    "line-of-sight guidance",
+    "marine control",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scipy>=1.9",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["py.typed"]
