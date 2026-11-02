@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Autonomous Control of ULV
 
 **Sea-trial identification of a rate-limited steering gear + first-order Nomoto
@@ -207,3 +208,7 @@ A related study on multi-ULV formation control from the same group is:
 ## License
 
 Released under the [MIT License](LICENSE).
+=======
+# Autonomous-Control-of-ULV
+Autonomous Control of ULV
+>>>>>>> a25aff7d2e0406ba5205f3dee72269d432ef8cc9
