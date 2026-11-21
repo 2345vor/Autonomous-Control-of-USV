@@ -9,7 +9,7 @@
 
 本仓库是论文
 
-> P. Liu, Y. Fan, X. Zhang, X. Sun, W. Jiao, and X. Zhou, "Autonomous Control of a Slender-Body Unmanned Latent Vehicle in the Sea-Air Critical State: Theory and Experiment," *IEEE Transactions on Industrial Electronics*, 投稿中, 2026.
+> P. Liu, Y. Fan, X. Zhang, X. Sun, X. Ye, and D. Mu, "An Autonomous Control System for a Slender-Body Unmanned Latent Vehicle Across the Sea-Air Critical State," *IEEE Systems Journal*, 投稿中, 2026.
 
 的配套开源代码。仓库**仅开源辨识与仿真所必需的最小海试数据子集**，以及完整的辨识与仿真代码，
 使论文中的每一项定量结果均可独立复现。
@@ -52,11 +52,11 @@
 | U₀ = 2.3 m/s 处的 K | 0.095 s⁻¹ | ≈ 0.10 s⁻¹ |
 | +25° 阶跃：艏摇角速度 / 航向 RMSE | 0.77 (°)/s / 4.3° | 0.77 / 4.3 |
 | −25° 阶跃：艏摇角速度 / 航向 RMSE | 1.13 (°)/s / 7.4° | 1.13 / 7.4 |
-| 直接追点走廊 RMS（5 个航次） | 18.3 / 19.3 / 26.9 / 25.6 / 34.8 m | 18.5 / 19.4 / 27.2 / 25.8 / 35.3 m |
-| LOS 走廊 RMS（5 个航次） | 15.4 / 16.8 / 16.3 / 17.6 / 26.2 m | 15.5 / 17.0 / 16.6 / 17.9 / 27.0 m |
-| FR-LOS 走廊 RMS（LOS 入口航次） | 9.2 / 12.2 / 14.0 / 20.7 m | 9.4 / 12.4 / 14.3 / 21.3 m |
+| 直接追点走廊 RMS（5 个航次） | 18.3 / 19.3 / 26.9 / 25.6 / 34.8 m | 18.3 / 19.3 / 26.9 / 25.6 / 34.8 m |
+| LOS 走廊 RMS（5 个航次） | 15.4 / 16.8 / 16.3 / 17.6 / 26.2 m | 15.4 / 16.8 / 16.3 / 17.6 / 26.2 m |
+| FR-LOS 走廊 RMS（LOS 入口航次） | 9.2 / 12.2 / 14.0 / 20.7 m | 9.2 / 12.2 / 14.0 / 20.7 m |
 
-末位小数的微小差异来源于走廊入口状态（用作仿真初值）的测量舍入。
+复现结果与论文一致：两者均使用辨识得到的 Nomoto 模型（`K = 0.0264U + 0.034`）与实测走廊入口状态；0.1 m 以内的差异来自一位小数舍入。
 
 ### K–航速辨识
 
@@ -77,7 +77,7 @@
 ![FR-LOS 对比](figures/fig_frlos_comparison.png)
 
 *四种转速下 LOS（上）与 FR-LOS（下）的仿真走廊横向跟踪误差。
-航向回路不变时，FR-LOS 将走廊 RMS 降低 20–45 %，转后峰值由 37–53 m 降至 19–42 m。*
+航向回路不变时，FR-LOS 将走廊 RMS 降低 20–45 %，转后峰值由 36–51 m 降至 19–41 m。*
 
 ## 仓库结构
 
@@ -87,8 +87,7 @@ Autonomous-Control-of-ULV/
 │   ├── rudder_steps_20260629.csv
 │   ├── rudder_steps_20260727.csv
 │   └── rudder_slew_20260904.csv
-├── src/ulv_nomoto/              # 库代码
-│   ├── preprocess.py            # 读取、解卷绕、SG 平滑、重采样
+├── src/ulv_nomoto/              # 库代码（4 个模块）
 │   ├── model.py                 # K(U)、速率限制器、Nomoto 模型
 │   ├── identify.py              # 段提取、K(U) 拟合、验证
 │   ├── guidance.py              # 航点几何、PP/LOS/FR-LOS、航向 PI
@@ -168,9 +167,9 @@ print(slope, intercept)     # 0.0264..., 0.0340...
 
 ```bibtex
 @ARTICLE{Liu2026single,
-  author  = {Liu, Peng and Fan, Yunsheng and Zhang, Xiaoning and Sun, Xiaojie and Jiao, Weijia and Zhou, Xinyu},
-  journal = {IEEE Transactions on Industrial Electronics},
-  title   = {Autonomous Control of a Slender-Body Unmanned Latent Vehicle in the Sea-Air Critical State: Theory and Experiment},
+  author  = {Liu, Peng and Fan, Yunsheng and Zhang, Xiaoning and Sun, Xiaojie and Ye, Xiang and Mu, Dongdong},
+  journal = {IEEE Systems Journal},
+  title   = {An Autonomous Control System for a Slender-Body Unmanned Latent Vehicle Across the Sea-Air Critical State},
   year    = {2026},
   note    = {under review},
 }

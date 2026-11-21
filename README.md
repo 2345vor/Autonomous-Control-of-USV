@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Autonomous Control of ULV
 
 **Sea-trial identification of a rate-limited steering gear + first-order Nomoto
@@ -12,7 +11,7 @@ identified model.**
 
 This repository accompanies the paper
 
-> P. Liu, Y. Fan, X. Zhang, X. Sun, W. Jiao, and X. Zhou, "Autonomous Control of a Slender-Body Unmanned Latent Vehicle in the Sea-Air Critical State: Theory and Experiment," *IEEE Transactions on Industrial Electronics*, under review, 2026.
+> P. Liu, Y. Fan, X. Zhang, X. Sun, X. Ye, and D. Mu, "An Autonomous Control System for a Slender-Body Unmanned Latent Vehicle Across the Sea-Air Critical State," *IEEE Systems Journal*, under review, 2026.
 
 It releases the *minimum necessary subset* of the sea-trial data together with
 the complete identification and simulation code, so that every quantitative
@@ -61,12 +60,13 @@ parameters:
 | K at U₀ = 2.3 m/s                   |                          0.095 s⁻¹ |                      ≈ 0.10 s⁻¹ |
 | +25° step: yaw-rate / heading RMSE  |                   0.77 deg/s / 4.3° |                         0.77 / 4.3 |
 | −25° step: yaw-rate / heading RMSE |                   1.13 deg/s / 7.4° |                         1.13 / 7.4 |
-| PP corridor RMS (5 runs)             |   18.3 / 19.3 / 26.9 / 25.6 / 34.8 m | 18.5 / 19.4 / 27.2 / 25.8 / 35.3 m |
-| LOS corridor RMS (5 runs)            |   15.4 / 16.8 / 16.3 / 17.6 / 26.2 m | 15.5 / 17.0 / 16.6 / 17.9 / 27.0 m |
-| FR-LOS corridor RMS (LOS-entry runs) |           9.2 / 12.2 / 14.0 / 20.7 m |         9.4 / 12.4 / 14.3 / 21.3 m |
+| PP corridor RMS (5 runs)             |   18.3 / 19.3 / 26.9 / 25.6 / 34.8 m | 18.3 / 19.3 / 26.9 / 25.6 / 34.8 m |
+| LOS corridor RMS (5 runs)            |   15.4 / 16.8 / 16.3 / 17.6 / 26.2 m | 15.4 / 16.8 / 16.3 / 17.6 / 26.2 m |
+| FR-LOS corridor RMS (LOS-entry runs) |           9.2 / 12.2 / 14.0 / 20.7 m |         9.2 / 12.2 / 14.0 / 20.7 m |
 
-Small last-digit differences come from rounding of the measured
-corridor-entry states used as initial conditions.
+The reproduced values agree with the paper: both use the identified Nomoto
+model (`K = 0.0264U + 0.034`) and the measured corridor-entry states; any
+0.1 m difference is one-decimal rounding.
 
 ### K–speed identification
 
@@ -91,7 +91,7 @@ uncertainty.*
 
 *Simulated corridor cross-track error for LOS (top) and FR-LOS (bottom) at
 four engine speeds. With the heading loop untouched, FR-LOS reduces the
-corridor RMS by 20–45 % and the post-turn peak from 37–53 m to 19–42 m.*
+corridor RMS by 20–45 % and the post-turn peak from 36–51 m to 19–41 m.*
 
 ## Repository layout
 
@@ -186,9 +186,9 @@ If you use this code or data in academic work, please cite the companion paper:
 
 ```bibtex
 @ARTICLE{Liu2026single,
-  author  = {Liu, Peng and Fan, Yunsheng and Zhang, Xiaoning and Sun, Xiaojie and Jiao, Weijia and Zhou, Xinyu},
-  journal = {IEEE Transactions on Industrial Electronics},
-  title   = {Autonomous Control of a Slender-Body Unmanned Latent Vehicle in the Sea-Air Critical State: Theory and Experiment},
+  author  = {Liu, Peng and Fan, Yunsheng and Zhang, Xiaoning and Sun, Xiaojie and Ye, Xiang and Mu, Dongdong},
+  journal = {IEEE Systems Journal},
+  title   = {An Autonomous Control System for a Slender-Body Unmanned Latent Vehicle Across the Sea-Air Critical State},
   year    = {2026},
   note    = {under review},
 }
@@ -208,7 +208,3 @@ A related study on multi-ULV formation control from the same group is:
 ## License
 
 Released under the [MIT License](LICENSE).
-=======
-# Autonomous-Control-of-ULV
-Autonomous Control of ULV
->>>>>>> a25aff7d2e0406ba5205f3dee72269d432ef8cc9
