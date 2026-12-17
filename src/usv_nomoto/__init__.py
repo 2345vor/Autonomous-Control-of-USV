@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""ulv_nomoto: rate-limited steering gear + first-order Nomoto yaw model,
+"""usv_nomoto: rate-limited steering gear + first-order Nomoto yaw model,
 sea-trial identification and guidance closed-loop simulation for a
-single-propeller single-rudder slender-hull unmanned latent vehicle (ULV).
+single-propeller single-rudder slender-hull unmanned surface vehicle (USV).
 
 Modules
 -------

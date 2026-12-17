@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Path-leg guidance geometry and the heading PI controller (paper Ch. 4).
+"""Path-leg guidance geometry and the heading PI controller (paper Section 4).
 
 Convention: local metric coordinates (E, N) with E east, N north; headings
 are compass angles clockwise from north, i.e. heading = atan2(dE, dN).

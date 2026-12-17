@@ -15,7 +15,7 @@ robust median over the second half of each window instead.
 """
 import numpy as np
 from _bootstrap import DATA_DIR, OUT_DIR, plot_style
-from ulv_nomoto import (load_trial, resample_trial, step_window_metrics,
+from usv_nomoto import (load_trial, resample_trial, step_window_metrics,
                         K_NOMINAL, T_YAW_S)
 
 plt = plot_style()

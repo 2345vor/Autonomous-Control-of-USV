@@ -1,6 +1,6 @@
 ﻿# -*- coding: utf-8 -*-
 """Example 4: Closed-loop guidance comparison on the identified model
-(corresponds to paper Table 5 / Fig. 11, simulated columns).
+(corresponds to paper Table 4 / Fig. 12, simulated columns).
 
 The identified rate-limited Nomoto model is driven by a PI heading
 autopilot and one of two guidance laws:
@@ -8,13 +8,15 @@ autopilot and one of two guidance laws:
            (bearing command jumps at leg switches and corners are cut);
   LOS    - leg-projection line-of-sight with L_d = 45 m, R_a = 35 m.
 Each run starts from the measured corridor-entry state of the corresponding
-sea-trial run; a 5 deg equivalent disturbance rudder bias is applied.
-Paper reference (simulated pure-pursuit corridor cross-track RMS):
-18.5 / 19.4 / 27.2 / 25.8 / 35.3 m at the five run conditions.
+sea-trial run (the four FR-LOS voyages at 750/1250/1500/2000 r/min, plus the
+PP voyage at 750 r/min); a 5 deg equivalent disturbance rudder bias is
+applied. Paper reference (simulated pure-pursuit corridor cross-track RMS at
+the four FR-LOS voyage speeds): 19.3 / 27.0 / 25.5 / 34.8 m; the additional
+PP-voyage entry run reproduces 18.3 m.
 """
 import numpy as np
 from _bootstrap import OUT_DIR, plot_style
-from ulv_nomoto import ClosedLoopSim
+from usv_nomoto import ClosedLoopSim
 
 plt = plot_style()
 
@@ -22,20 +24,22 @@ plt = plot_style()
 # origin at W1; only relative geometry, no geodetic information.
 WAYPOINTS_EN = [
     (0.0, 0.0),
-    (302.8, -18.6),
-    (288.4, -129.9),
-    (158.6, -126.2),
-    (72.1, -120.6),
-    (-57.7, -124.3),
+    (302.78, -18.55),
+    (288.36, -129.87),
+    (158.60, -126.16),
+    (72.09, -120.60),
+    (-57.67, -124.31),
 ]
 
 # tag, engine rpm, speed (m/s), entry course (deg), E0, N0, waypoints reached
 RUNS = [
-    ("PP  750 r/min", 750, 2.4093, 107.21, -32.64, 12.43, 6, 18.5),
-    ("LOS 750 r/min", 750, 2.3121, 110.03, -34.63, 1.86, 6, 19.4),
-    ("LOS 1250 r/min", 1250, 2.7239, 47.95, -29.36, -18.52, 6, 27.2),
-    ("LOS 1500 r/min", 1500, 2.7718, 27.92, -19.41, -27.87, 6, 25.8),
-    ("LOS 2000 r/min", 2000, 3.1577, 26.07, -6.86, -33.43, 4, 35.3),
+    # tag, engine rpm, speed (m/s), entry course (deg), E0, N0,
+    # waypoints reached, paper simulated PP corridor RMS / m
+    ("PP    750 r/min", 750, 2.4093, 107.21, -32.64, 12.43, 6, 18.3),
+    ("FR-LOS 750 r/min", 750, 2.3121, 110.03, -34.63, 1.86, 6, 19.3),
+    ("FR-LOS 1250 r/min", 1250, 2.7239, 47.95, -29.36, -18.52, 6, 27.0),
+    ("FR-LOS 1500 r/min", 1500, 2.7718, 27.92, -19.41, -27.87, 6, 25.5),
+    ("FR-LOS 2000 r/min", 2000, 3.1577, 26.07, -6.86, -33.43, 4, 34.8),
 ]
 
 results = []

@@ -8,7 +8,7 @@ K(U) = k*U + b (paper: k ~= 0.0264 s^-1/(m/s), b ~= 0.034 s^-1).
 import numpy as np
 import pandas as pd
 from _bootstrap import DATA_DIR, OUT_DIR, plot_style
-from ulv_nomoto import load_trial, resample_trial, estimate_K_segments, fit_K_U
+from usv_nomoto import load_trial, resample_trial, estimate_K_segments, fit_K_U
 
 plt = plot_style()
 

@@ -1,6 +1,6 @@
-# 无人潜航器自主航行
+# 无人水面艇自主航行控制
 
-**面向单桨、单舵细长体中型无人艇（ULV）的速率受限舵机 + 一阶 Nomoto 艏摇模型海试辨识，
+**面向单桨、单舵细长体中型无人水面艇（USV）的速率受限舵机 + 一阶 Nomoto 艏摇模型海试辨识，
 以及在辨识模型上的闭环制导仿真（直接追点 / LOS / FR-LOS）。**
 
 [English](README.md) | [中文说明](README_zh.md)
@@ -9,7 +9,7 @@
 
 本仓库是论文
 
-> P. Liu, Y. Fan, X. Zhang, X. Sun, X. Ye, and D. Mu, "An Autonomous Control System for a Slender-Body Unmanned Latent Vehicle Across the Sea-Air Critical State," *IEEE Systems Journal*, 投稿中, 2026.
+> P. Liu, Y. Fan, X. Zhang, X. Sun, X. Ye, and D. Mu, "Heading and Path-Following Control of an Unmanned Surface Vehicle with a Rate-Limited Rudder: Design and Sea-Trial Validation," *Ocean Engineering*, 投稿中, 2026.
 
 的配套开源代码。仓库**仅开源辨识与仿真所必需的最小海试数据子集**，以及完整的辨识与仿真代码，
 使论文中的每一项定量结果均可独立复现。
@@ -52,11 +52,13 @@
 | U₀ = 2.3 m/s 处的 K | 0.095 s⁻¹ | ≈ 0.10 s⁻¹ |
 | +25° 阶跃：艏摇角速度 / 航向 RMSE | 0.77 (°)/s / 4.3° | 0.77 / 4.3 |
 | −25° 阶跃：艏摇角速度 / 航向 RMSE | 1.13 (°)/s / 7.4° | 1.13 / 7.4 |
-| 直接追点走廊 RMS（5 个航次） | 18.3 / 19.3 / 26.9 / 25.6 / 34.8 m | 18.3 / 19.3 / 26.9 / 25.6 / 34.8 m |
-| LOS 走廊 RMS（5 个航次） | 15.4 / 16.8 / 16.3 / 17.6 / 26.2 m | 15.4 / 16.8 / 16.3 / 17.6 / 26.2 m |
-| FR-LOS 走廊 RMS（LOS 入口航次） | 9.2 / 12.2 / 14.0 / 20.7 m | 9.2 / 12.2 / 14.0 / 20.7 m |
+| 直接追点走廊 RMS（4 个 FR-LOS 航次） | 19.3 / 27.0 / 25.5 / 34.8 m | 19.3 / 27.0 / 25.5 / 34.8 m |
+| LOS 走廊 RMS（4 个 FR-LOS 航次） | 16.8 / 16.3 / 17.6 / 26.2 m | 16.8 / 16.3 / 17.6 / 26.2 m |
+| FR-LOS 走廊 RMS（4 个 FR-LOS 航次） | 9.2 / 12.2 / 14.0 / 20.7 m | 9.2 / 12.2 / 14.0 / 20.7 m |
 
-复现结果与论文一致：两者均使用辨识得到的 Nomoto 模型（`K = 0.0264U + 0.034`）与实测走廊入口状态；0.1 m 以内的差异来自一位小数舍入。
+复现结果与论文完全一致：两者均使用辨识得到的 Nomoto 模型（`K = 0.0264U + 0.034`）以及各转速
+（750/1250/1500/2000 r/min）下 FR-LOS 航次的实测走廊入口状态。此外，由 PP 航次走廊入口状态
+（750 r/min）启动的附加仿真给出 PP / LOS / FR-LOS = 18.3 / 15.4 / 8.8 m（见论文 Fig. 12，正文未引用）。
 
 ### K–航速辨识
 
@@ -82,12 +84,12 @@
 ## 仓库结构
 
 ```
-Autonomous-Control-of-ULV/
+Autonomous-Control-of-USV/
 ├── data/sea_trials/             # 精简、匿名化的海试数据（CSV）
 │   ├── rudder_steps_20260629.csv
 │   ├── rudder_steps_20260727.csv
 │   └── rudder_slew_20260904.csv
-├── src/ulv_nomoto/              # 库代码（4 个模块）
+├── src/usv_nomoto/              # 库代码（4 个模块）
 │   ├── model.py                 # K(U)、速率限制器、Nomoto 模型
 │   ├── identify.py              # 段提取、K(U) 拟合、验证
 │   ├── guidance.py              # 航点几何、PP/LOS/FR-LOS、航向 PI
@@ -151,7 +153,7 @@ python 05_fr_los_comparison.py
 ## 最小 API 示例
 
 ```python
-from ulv_nomoto import (load_trial, resample_trial,
+from usv_nomoto import (load_trial, resample_trial,
                         estimate_K_segments, fit_K_U)
 
 tu, psi, r, U, d = resample_trial(load_trial(
@@ -166,23 +168,12 @@ print(slope, intercept)     # 0.0264..., 0.0340...
 若在学术工作中使用本代码或数据，请引用配套论文：
 
 ```bibtex
-@ARTICLE{Liu2026single,
+@ARTICLE{Liu2026usv,
   author  = {Liu, Peng and Fan, Yunsheng and Zhang, Xiaoning and Sun, Xiaojie and Ye, Xiang and Mu, Dongdong},
-  journal = {IEEE Systems Journal},
-  title   = {An Autonomous Control System for a Slender-Body Unmanned Latent Vehicle Across the Sea-Air Critical State},
+  journal = {Ocean Engineering},
+  title   = {Heading and Path-Following Control of an Unmanned Surface Vehicle with a Rate-Limited Rudder: Design and Sea-Trial Validation},
   year    = {2026},
   note    = {under review},
-}
-```
-
-同课题组关于多 ULV 编队控制的相关研究：
-
-```bibtex
-@ARTICLE{Fan2026muti,
-  author  = {Fan, Yunsheng and Liu, Peng and Duan, Fugao and Sun, Xiaojie and Zhang, Xiaoning and An, Quan},
-  journal = {Control Engineering Practice},
-  title   = {A Practical Data-Driven Framework for Multi-ULV Formation Switching Control: Design and Experimental Validation},
-  year    = {2026},
 }
 ```
 

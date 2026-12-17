@@ -1,7 +1,7 @@
-# Autonomous Control of ULV
+# Autonomous Control of USV
 
 **Sea-trial identification of a rate-limited steering gear + first-order Nomoto
-yaw model for a single-propeller, single-rudder slender-hull ULV, with
+yaw model for a single-propeller, single-rudder slender-hull USV, with
 closed-loop guidance simulation (pure pursuit, LOS, and FR-LOS) on the
 identified model.**
 
@@ -11,7 +11,7 @@ identified model.**
 
 This repository accompanies the paper
 
-> P. Liu, Y. Fan, X. Zhang, X. Sun, X. Ye, and D. Mu, "An Autonomous Control System for a Slender-Body Unmanned Latent Vehicle Across the Sea-Air Critical State," *IEEE Systems Journal*, under review, 2026.
+> P. Liu, Y. Fan, X. Zhang, X. Sun, X. Ye, and D. Mu, "Heading and Path-Following Control of an Unmanned Surface Vehicle with a Rate-Limited Rudder: Design and Sea-Trial Validation," *Ocean Engineering*, under review, 2026.
 
 It releases the *minimum necessary subset* of the sea-trial data together with
 the complete identification and simulation code, so that every quantitative
@@ -60,13 +60,16 @@ parameters:
 | K at U₀ = 2.3 m/s                   |                          0.095 s⁻¹ |                      ≈ 0.10 s⁻¹ |
 | +25° step: yaw-rate / heading RMSE  |                   0.77 deg/s / 4.3° |                         0.77 / 4.3 |
 | −25° step: yaw-rate / heading RMSE |                   1.13 deg/s / 7.4° |                         1.13 / 7.4 |
-| PP corridor RMS (5 runs)             |   18.3 / 19.3 / 26.9 / 25.6 / 34.8 m | 18.3 / 19.3 / 26.9 / 25.6 / 34.8 m |
-| LOS corridor RMS (5 runs)            |   15.4 / 16.8 / 16.3 / 17.6 / 26.2 m | 15.4 / 16.8 / 16.3 / 17.6 / 26.2 m |
-| FR-LOS corridor RMS (LOS-entry runs) |           9.2 / 12.2 / 14.0 / 20.7 m |         9.2 / 12.2 / 14.0 / 20.7 m |
+| PP corridor RMS (4 FR-LOS-voyage runs) |        19.3 / 27.0 / 25.5 / 34.8 m |         19.3 / 27.0 / 25.5 / 34.8 m |
+| LOS corridor RMS (4 FR-LOS-voyage runs) |       16.8 / 16.3 / 17.6 / 26.2 m |         16.8 / 16.3 / 17.6 / 26.2 m |
+| FR-LOS corridor RMS (4 FR-LOS-voyage runs) |     9.2 / 12.2 / 14.0 / 20.7 m |          9.2 / 12.2 / 14.0 / 20.7 m |
 
-The reproduced values agree with the paper: both use the identified Nomoto
-model (`K = 0.0264U + 0.034`) and the measured corridor-entry states; any
-0.1 m difference is one-decimal rounding.
+The reproduced values agree with the paper exactly: both use the identified
+Nomoto model (`K = 0.0264U + 0.034`) and the measured corridor-entry state of
+the FR-LOS voyage at each engine speed (750/1250/1500/2000 r/min). An additional
+simulation started from the PP-voyage corridor-entry state (750 r/min) gives
+PP / LOS / FR-LOS = 18.3 / 15.4 / 8.8 m (shown in paper Fig. 12, not quoted in
+the text).
 
 ### K–speed identification
 
@@ -96,12 +99,12 @@ corridor RMS by 20–45 % and the post-turn peak from 36–51 m to 19–41 m.*
 ## Repository layout
 
 ```
-Autonomous-Control-of-ULV/
+Autonomous-Control-of-USV/
 ├── data/sea_trials/             # Reduced, anonymized sea-trial data (CSV)
 │   ├── rudder_steps_20260629.csv
 │   ├── rudder_steps_20260727.csv
 │   └── rudder_slew_20260904.csv
-├── src/ulv_nomoto/              # Library package (4 modules)
+├── src/usv_nomoto/              # Library package (4 modules)
 │   ├── model.py                 # K(U), slew-rate limiter, Nomoto yaw model
 │   ├── identify.py              # Data preprocessing + segment extraction + K(U) fit + validation
 │   ├── guidance.py              # Waypoint geometry, PP / LOS / FR-LOS, heading PI
@@ -170,7 +173,7 @@ The scripts run headless (matplotlib `Agg` backend) and write figures to
 ## Minimal API example
 
 ```python
-from ulv_nomoto import (load_trial, resample_trial,
+from usv_nomoto import (load_trial, resample_trial,
                         estimate_K_segments, fit_K_U)
 
 tu, psi, r, U, d = resample_trial(load_trial(
@@ -185,23 +188,12 @@ print(slope, intercept)     # 0.0264..., 0.0340...
 If you use this code or data in academic work, please cite the companion paper:
 
 ```bibtex
-@ARTICLE{Liu2026single,
+@ARTICLE{Liu2026usv,
   author  = {Liu, Peng and Fan, Yunsheng and Zhang, Xiaoning and Sun, Xiaojie and Ye, Xiang and Mu, Dongdong},
-  journal = {IEEE Systems Journal},
-  title   = {An Autonomous Control System for a Slender-Body Unmanned Latent Vehicle Across the Sea-Air Critical State},
+  journal = {Ocean Engineering},
+  title   = {Heading and Path-Following Control of an Unmanned Surface Vehicle with a Rate-Limited Rudder: Design and Sea-Trial Validation},
   year    = {2026},
   note    = {under review},
-}
-```
-
-A related study on multi-ULV formation control from the same group is:
-
-```bibtex
-@ARTICLE{Fan2026muti,
-  author  = {Fan, Yunsheng and Liu, Peng and Duan, Fugao and Sun, Xiaojie and Zhang, Xiaoning and An, Quan},
-  journal = {Control Engineering Practice},
-  title   = {A Practical Data-Driven Framework for Multi-ULV Formation Switching Control: Design and Experimental Validation},
-  year    = {2026},
 }
 ```
 

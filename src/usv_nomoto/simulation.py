@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Closed-loop simulation on the identified model (paper Table 5,
+"""Closed-loop simulation on the identified model (paper Table 4,
 "simulated pure pursuit RMS" column).
 
 Faithful reimplementation of the paper's evaluation: slew-rate-limited

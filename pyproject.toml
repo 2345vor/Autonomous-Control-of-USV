@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ulv-nomoto"
+name = "usv-nomoto"
 version = "1.0.0"
-description = "Rate-limited steering gear + first-order Nomoto yaw model: sea-trial identification and guidance simulation for a single-propeller single-rudder unmanned latent vehicle (ULV)"
+description = "Rate-limited steering gear + first-order Nomoto yaw model: sea-trial identification and guidance simulation for a single-propeller single-rudder unmanned surface vehicle (USV)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -14,12 +14,12 @@ authors = [
     { name = "Yunsheng Fan" },
     { name = "Xiaoning Zhang" },
     { name = "Xiaojie Sun" },
-    { name = "Weijia Jiao" },
-    { name = "Xinyu Zhou" },
+    { name = "Xiang Ye" },
+    { name = "Dongdong Mu" },
 ]
 keywords = [
-    "ULV",
-    "unmanned latent vehicle",
+    "USV",
+    "unmanned surface vehicle",
     "Nomoto model",
     "system identification",
     "line-of-sight guidance",

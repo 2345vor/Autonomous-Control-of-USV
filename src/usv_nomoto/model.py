@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Rate-limited steering gear and first-order Nomoto yaw model
-(paper Eqs. (4)-(5), (8)).
+(paper Eqs. (3)-(5)).
 
 Only three physically meaningful parameters are used:
     steering gear  delta_dot = sat_{v_bar}((delta_c - delta) / tau_c);
@@ -22,7 +22,7 @@ K_NOMINAL = 0.10                # yaw gain at nominal speed U0 = 2.3 m/s / s^-1
 
 def K_of_U(U):
     """Yaw gain K(U) = 0.0264 U + 0.034, identified from 79 steady turning
-    segments over U = 1.7-5.0 m/s (paper Eq. (9))."""
+    segments over U = 1.7-5.0 m/s (paper Eq. (6))."""
     return 0.0264 * np.asarray(U, dtype=float) + 0.034
 
 

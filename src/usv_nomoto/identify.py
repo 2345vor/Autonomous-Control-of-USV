@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Sea-trial data preprocessing and Nomoto parameter identification
-(paper Chapter 3).
+(paper Section 3).
 
 Pipeline:
   1. load_trial / resample_trial - load CSV, unwrap course, SG-smooth,
