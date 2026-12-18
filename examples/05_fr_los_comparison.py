@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+﻿﻿﻿﻿﻿﻿# -*- coding: utf-8 -*-
 """Example 5: feasible-reference LOS (FR-LOS) versus per-leg LOS.
 
 The per-leg LOS aims a fixed look-ahead point along the current leg and

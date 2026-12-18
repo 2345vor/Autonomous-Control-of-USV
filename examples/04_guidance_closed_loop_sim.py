@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+﻿﻿﻿﻿﻿﻿# -*- coding: utf-8 -*-
 """Example 4: Closed-loop guidance comparison on the identified model
 (corresponds to paper Table 4 / Fig. 12, simulated columns).
 
